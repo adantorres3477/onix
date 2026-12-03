@@ -54,16 +54,16 @@ CREATE TABLE `contiene` (
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `onix`
+-- Estructura de tabla para la tabla `usuario`
 --
 
-CREATE TABLE `onix` (
+CREATE TABLE `usuario` (
   `id` int NOT NULL,
-  `correo` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `correo` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `nombre` varchar(150) NOT NULL,
   `clave` varchar(200) NOT NULL,
   `perfil` char(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -145,7 +145,7 @@ ALTER TABLE `contiene`
 --
 -- Indices de la tabla `onix`
 --
-ALTER TABLE `onix`
+ALTER TABLE `usuario`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `correo` (`correo`);
 
@@ -198,7 +198,7 @@ ALTER TABLE `contiene`
 --
 -- AUTO_INCREMENT de la tabla `onix`
 --
-ALTER TABLE `onix`
+ALTER TABLE `usuario`
   MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
@@ -239,9 +239,10 @@ ALTER TABLE `pertenece`
 -- Filtros para la tabla `producto`
 --
 ALTER TABLE `producto`
-  ADD CONSTRAINT `producto_ibfk_1` FOREIGN KEY (`id_coleccion`) REFERENCES `coleccion` (`id_coleccion`) ON UPDATE CASCADE,
-  ADD CONSTRAINT `producto_ibfk_2` FOREIGN KEY (`id_producto`) REFERENCES `pertenece` (`id_producto`) ON UPDATE CASCADE;
-
+ADD CONSTRAINT `producto_ibfk_1`
+FOREIGN KEY (`id_coleccion`)
+REFERENCES `coleccion` (`id_coleccion`)
+ON UPDATE CASCADE;
 --
 -- Filtros para la tabla `realiza`
 --

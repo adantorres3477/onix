@@ -63,10 +63,12 @@
 
         <ul class="nav-auth">
             <li>
-                <a class="nav-auth__link" ="login" type="buton">{{current_user.nombre}}</a>
+                <button type="button" class="nav-auth__link" data-modal-open="login">INICIAR SESIÓN</button>
+                
             </li>
             <li>
-                <a type="button" class="nav-auth__btn" type="button" href="{{url_for('signout')}}">Cerrarsesion</a>
+                
+                <button type="button" class="nav-auth__btn" data-modal-open="register">REGISTRARSE</button>
             </li>
         </ul>
     </nav>

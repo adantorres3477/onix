@@ -3,43 +3,124 @@
 {% block contenido %}
 <main id="nuevo">
 
+<div class="modal" id="modalAnadir" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <form action="{{ url_for('iUsuario') }}" method="post">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fa-solid fa-user-plus"></i> Añadir usuario</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="input-icon-group mb-2">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" name="nombre" class="form-control" placeholder="Nombre" required>
+          </div>
+          <div class="input-icon-group mb-2">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" name="correo" class="form-control" placeholder="Correo" required>
+          </div>
+          <div class="input-icon-group mb-2">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" name="clave" class="form-control" placeholder="Contraseña" required>
+          </div>
+          <div class="input-icon-group">
+            <i class="fa-solid fa-id-badge"></i>
+            <select name="perfil" class="form-select">
+              <option value="U">Usuario</option>
+              <option value="A">Administrador</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-accent">Guardar</button>
+        </div>
+      </form>
+    </div></div>
+  </div>
+  <section class="section">
     <div class="container">
-        <table class="table">
-  <thead>
-    <tr>
-      <th scope="col">id</th>
-      <th scope="col">nombre</th>
-      <th scope="col">correo</th>
-      <th scope="col">contraseña</th>
-      <th scope="col">perfil</th>
-      <th scope="col" colspan ="2"">boton agregar</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">{{u[0]}}</th>
-      <td>{{u[1]}}</td>
-      <td>{{u[2]}}</td>
-      <td>{{u[3] | truncate(20)}}</td>
-      <td>{{u[4]}}</td>
-      <td>boton editar</td>
-      <td>boton eliminar</td>
-    </tr>
-    <tr>
-      <th scope="row">2</th>
-      <td>Jacob</td>
-      <td>Thornton</td>
-      <td>@fat</td>
-    </tr>
-    <tr>
-      <th scope="row">3</th>
-      <td>John</td>
-      <td>Doe</td>
-      <td>@social</td>
-    </tr>
-  </tbody>
-</table>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">id</th>
+            <th scope="col">nombre</th>
+            <th scope="col">correo</th>
+            <th scope="col">contraseña</th>
+            <th scope="col">perfil</th>
+            <th scope="col" colspan="2">
+              
+              <button type="button" class="btn btn-accent btn-icon" data-bs-toggle="modal" data-bs-target="#modalAnadir"
+                      aria-label="Añadir usuario" title="Añadir usuario">
+                <i class="fa-solid fa-user-plus"></i>
+              </button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in usuarios %}
+          <tr>
+            <th scope="row">{{u[0]}}</th>
+            <td>{{u[1]}}</td>
+            <td>{{u[2]}}</td>
+            <td>{{u[3] | truncate(20)}}</td>
+            <td>{{u[4]}}</td>
+            <td>
+             
+              <button type="button" class="btn btn-ghost btn-icon" data-bs-toggle="modal" data-bs-target="#modalEditar{{u[0]}}"
+                      aria-label="Editar usuario" title="Editar">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+  
+              <div class="modal fade" id="modalEditar{{u[0]}}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <form action="{{ url_for('uUsuario', id=u[0]) }}" method="post">
+                      <div class="modal-header">
+                        <h5 class="modal-title"><i class="fa-solid fa-user-pen"></i> Editar usuario #{{u[0]}}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                      </div>
+                      <div class="modal-body">
+                        <div class="input-icon-group mb-2">
+                          <i class="fa-solid fa-user"></i>
+                          <input type="text" name="nombre" class="form-control" value="{{u[1]}}" required>
+                        </div>
+                        <div class="input-icon-group mb-2">
+                          <i class="fa-solid fa-envelope"></i>
+                          <input type="email" name="correo" class="form-control" value="{{u[2]}}" required>
+                        </div>
+                        <div class="input-icon-group">
+                          <i class="fa-solid fa-id-badge"></i>
+                          <select name="perfil" class="form-select">
+                            <option value="U" {% if u[4]=='U' %}selected{% endif %}>Usuario</option>
+                            <option value="A" {% if u[4]=='A' %}selected{% endif %}>Administrador</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-accent">Actualizar</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <!-- boton de eliminar registro-->
+              <form action="{{ url_for('dUsuario', id=u[0]) }}" method="post" onsubmit="return confirm('¿Eliminar a {{u[1]}}?');">
+                <button type="submit" class="btn btn-danger-outline btn-icon" aria-label="Eliminar usuario" title="Eliminar">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
+  </section>
+    
     <section class="hero" id="hero" aria-roledescription="carrusel" aria-label="Destacados de temporada">
 
         <ul class="hero__slides">
