@@ -36,27 +36,56 @@ def signout():
     logout_user()
     return redirect(url_for('home'))
 
-@onixApp.route('/home_admin',methods=['GET', 'POST'])
+@onixApp.route('/home_admin', methods=['GET', 'POST'])
+@login_required
 def home_admin():
     return render_template('admin.html')
 
-@onixApp.route('/home_admin',methods=['GET', 'POST'])
+@onixApp.route('/home_user', methods=['GET', 'POST'])
+@login_required
 def home_user():
-    if __current_usuario.perfil == 'A' :
-            selUsuario = db.connection.cursor()
-            selUsuario.execute("SELECT * FROM usuario")
-            u=selUsuario.fetchall()
-            selUsuario.close()
-            return render_template('users.html', usuarios=u)
-        else:
-            flash('No tienes permisos para acceder a esta página')
-            return redirect(url_for('home'))
-    
-    
-    
-    return render_template('user.html')
+    selServicio = db.connection.cursor()
+    selServicio.execute("SELECT * FROM servicio")
+    p = selServicio.fetchall()
+    selServicio.close()
+    return render_template('user.html', servicios=p)
 
-    
+
+@onixApp.route('/sUsuario', methods=['GET', 'POST'])
+@login_required
+def sUsuario():
+    if current_user.perfil == 'A':
+        selUsuario = db.connection.cursor()
+        selUsuario.execute("SELECT * FROM usuario")
+        u = selUsuario.fetchall()
+        selUsuario.close()
+        return render_template('users.html', usuarios=u)
+    else:
+        flash('No tiene permisos para acceder a esta página')
+        return redirect(url_for('home'))
+
+
+@onixApp.route('/iUsuario', methods=['GET', 'POST'])
+@login_required
+def iUsuario():
+    if request.method == 'POST' and current_user.perfil == 'A':
+        nombre = request.form['nombre']
+        correo = request.form['correo']
+        clave  = request.form['clave']
+        claveCifrada = generate_password_hash(clave)
+        perfil = request.form['perfil']
+        regUsuario = db.connection.cursor()
+        regUsuario.execute("INSERT INTO usuario (nombre, correo, clave, perfil) VALUES (%s, %s, %s, %s)", (nombre, correo, claveCifrada, perfil))
+        db.connection.commit()
+        regUsuario.close()
+        flash('Usuario registrado correctamente')
+        return redirect(url_for('sUsuario'))
+    else:
+        return redirect(url_for('home'))
+
+
+
+
 
 
 
