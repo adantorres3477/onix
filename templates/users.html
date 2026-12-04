@@ -1,43 +1,7 @@
 {% extends "layout.html" %}
 {% block titulo %}ONIX — Streetwear Premium {%endblock%}
 {% block contenido %}
-<main id="nuevo">
 
-<div class="modal" id="modalAnadir" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog"><div class="modal-content">
-      <form action="{{ url_for('iUsuario') }}" method="post">
-        <div class="modal-header">
-          <h5 class="modal-title"><i class="fa-solid fa-user-plus"></i> Añadir usuario</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-        </div>
-        <div class="modal-body">
-          <div class="input-icon-group mb-2">
-            <i class="fa-solid fa-user"></i>
-            <input type="text" name="nombre" class="form-control" placeholder="Nombre" required>
-          </div>
-          <div class="input-icon-group mb-2">
-            <i class="fa-solid fa-envelope"></i>
-            <input type="email" name="correo" class="form-control" placeholder="Correo" required>
-          </div>
-          <div class="input-icon-group mb-2">
-            <i class="fa-solid fa-lock"></i>
-            <input type="password" name="clave" class="form-control" placeholder="Contraseña" required>
-          </div>
-          <div class="input-icon-group">
-            <i class="fa-solid fa-id-badge"></i>
-            <select name="perfil" class="form-select">
-              <option value="U">Usuario</option>
-              <option value="A">Administrador</option>
-            </select>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
-          <button type="submit" class="btn btn-accent">Guardar</button>
-        </div>
-      </form>
-    </div></div>
-  </div>
   <section class="section">
     <div class="container">
       <table class="table">
@@ -72,6 +36,43 @@
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
   
+              
+                <div class="modal" id="modalAnadir" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog"><div class="modal-content">
+                      <form action="{{ url_for('iUsuario') }}" method="post">
+                        <div class="modal-header">
+                          <h5 class="modal-title"><i class="fa-solid fa-user-plus"></i> Añadir usuario</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                        </div>
+                        <div class="modal-body">
+                          <div class="input-icon-group mb-2">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" name="nombre" class="form-control" placeholder="Nombre" required>
+                          </div>
+                          <div class="input-icon-group mb-2">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" name="correo" class="form-control" placeholder="Correo" required>
+                          </div>
+                          <div class="input-icon-group mb-2">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" name="clave" class="form-control" placeholder="Contraseña" required>
+                          </div>
+                          <div class="input-icon-group">
+                            <i class="fa-solid fa-id-badge"></i>
+                            <select name="perfil" class="form-select">
+                              <option value="U">Usuario</option>
+                              <option value="A">Administrador</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+                          <button type="submit" class="btn btn-accent">Guardar</button>
+                        </div>
+                      </form>
+                    </div></div>
+                  </div>
+
               <div class="modal fade" id="modalEditar{{u[0]}}" tabindex="-1" aria-hidden="true">
                 <div class="modal-dialog">
                   <div class="modal-content">
@@ -107,8 +108,8 @@
               </div>
             </td>
             <td>
-              <!-- boton de eliminar registro-->
-              <form action="{{ url_for('dUsuario', id=u[0]) }}" method="post" onsubmit="return confirm('¿Eliminar a {{u[1]}}?');">
+             
+              <form action="{{ url_for('dUsuario', id=u[0]) }}" method="post" onsubmit="return confirm('¿Eliminar a {{u[2]}}?');">
                 <button type="submit" class="btn btn-danger-outline btn-icon" aria-label="Eliminar usuario" title="Eliminar">
                   <i class="fa-solid fa-trash"></i>
                 </button>

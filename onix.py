@@ -13,20 +13,29 @@ onixApp = Flask(__name__)
 onixApp.config.from_object(config['Development'])
 db = MySQL(onixApp)
 adminUsuario = LoginManager(onixApp)
-mail = Mail(onixApp)
+
 
 @adminUsuario.user_loader
 def agregarUsuario(id):
     return ModelUser.get_by_id(db, id)
 
 
-def enviar_correo_bienvenida(correo_usuario, nombre_usuario):
+
+mail = Mail(onixApp)
+
+
+@adminUsuario.user_loader
+def agregarUsuario(id):
+    return ModelUser.get_by_id(db, id)
+
+
+def enviar_correo_bienvenida(correo, nombre):
     if not onixApp.config.get('MAIL_USERNAME') or not onixApp.config.get('MAIL_PASSWORD'):
         return
     mensaje = Message(
-        subjects=f"¡Bienvenido a nuestra plataforma, {nombre_usuario}!",
-        recipients=[correo_usuario],
-        body=f"Hola {nombre_usuario},\n\n¡Gracias por registrarte! Nos alegra tenerte con nosotros."
+        subjects=f"¡Bienvenido a nuestra tienda virtual, {nombre}!",
+        recipients=[correo],
+        body=f"Hola {nombre},\n\n¡Gracias por registrarte! Nos alegra tenerte con nosotros."
     )
 
 @onixApp.route("/")
@@ -156,6 +165,51 @@ def dUsuario(id):
     else:
         return redirect(url_for('home'))
 
+@onixApp.route('/sProducto')
+def sProducto():
+    selProducto = db.connection.cursor()
+    selProducto.execute("SELECT * FROM producto") 
+    p=selProducto.fetchall()
+    selProducto.close()
+    return render_template('productos.html', producto=p)
+
+
+@onixApp.route('/iProducto', methods=['GET', 'POST'])
+@login_required
+def iProducto():
+    if request.method == 'POST' and current_user.perfil == 'A':
+        nombre = request.form['nombre']
+        categoria = request.form['categoria']
+        precio = request.form['precio']
+        tallas = request.form['tallas']
+        colores = request.form['colores']
+        stock = request.form['stock']
+        imagen = request.form['imagen']
+        regProducto = db.connection.cursor()
+        regProducto.execute(
+            "INSERT INTO producto (nombre, categoría, precio, tallas, colores, stock, imagen) VALUES (%s,%s,%s,%s,%s,%s,%s)",
+            (nombre, categoria, precio, tallas, colores, stock, imagen)
+        )
+        db.connection.commit()
+        regProducto.close()
+        flash('Producto registrado correctamente')
+        return redirect(url_for('sProducto'))
+    else:
+        return redirect(url_for('home'))
+
+
+@onixApp.route('/dProducto/<int:id>', methods=['GET', 'POST'])
+@login_required
+def dProducto(id):
+    if request.method == 'POST' and current_user.perfil == 'A':
+        delProducto = db.connection.cursor()
+        delProducto.execute("DELETE FROM producto WHERE id_producto=%s", (id,))
+        db.connection.commit()
+        delProducto.close()
+        flash('Producto correctamente eliminado')
+        return redirect(url_for('sProducto'))
+    else:
+        return redirect(url_for('home'))
 
 
 
