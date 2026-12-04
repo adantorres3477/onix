@@ -7,8 +7,6 @@ from werkzeug.security import generate_password_hash
 from models.ModelUser import ModelUser
 from flask_mail import Mail, Message
 
-
-
 onixApp = Flask(__name__)
 onixApp.config.from_object(config['Development'])
 db = MySQL(onixApp)
@@ -19,24 +17,18 @@ adminUsuario = LoginManager(onixApp)
 def agregarUsuario(id):
     return ModelUser.get_by_id(db, id)
 
-
-
 mail = Mail(onixApp)
-
-
-@adminUsuario.user_loader
-def agregarUsuario(id):
-    return ModelUser.get_by_id(db, id)
 
 
 def enviar_correo_bienvenida(correo, nombre):
     if not onixApp.config.get('MAIL_USERNAME') or not onixApp.config.get('MAIL_PASSWORD'):
         return
     mensaje = Message(
-        subjects=f"¡Bienvenido a nuestra tienda virtual, {nombre}!",
+        subject=f"¡Bienvenido a nuestra tienda virtual, {nombre}!",
         recipients=[correo],
         body=f"Hola {nombre},\n\n¡Gracias por registrarte! Nos alegra tenerte con nosotros."
     )
+    mail.send(mensaje)
 
 @onixApp.route("/")
 def home():
@@ -91,7 +83,11 @@ def signout():
 
 @onixApp.route('/home_admin', methods=['GET', 'POST'])
 def home_admin():
-    return render_template('admin.html')
+    if current_user.perfil == 'A':
+            return render_template('admin.html')
+    else:
+         flash('No tiene permisos para acceder a esta página')
+    return redirect(url_for('home'))
 
 @onixApp.route('/home_user', methods=['GET', 'POST'])
 @login_required

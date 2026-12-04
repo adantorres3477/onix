@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Servidor: localhost
--- Tiempo de generación: 20-10-2026 a las 17:05:34
--- Versión del servidor: 8.0.43
--- Versión de PHP: 7.4.9
+-- Servidor: 127.0.0.1
+-- Tiempo de generación: 04-12-2026 a las 08:49:23
+-- Versión del servidor: 10.11.19-MariaDB
+-- Versión de PHP: 8.3.37
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,10 +28,10 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `coleccion` (
-  `id_coleccion` int NOT NULL,
-  `nombre` varchar(150) COLLATE utf8mb3_spanish_ci NOT NULL,
-  `descripción` varchar(150) COLLATE utf8mb3_spanish_ci NOT NULL,
-  `temporada` varchar(20) COLLATE utf8mb3_spanish_ci NOT NULL
+  `id_coleccion` int(11) NOT NULL,
+  `nombre` varchar(150) NOT NULL,
+  `descripción` varchar(150) NOT NULL,
+  `temporada` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
 
 -- --------------------------------------------------------
@@ -41,29 +41,15 @@ CREATE TABLE `coleccion` (
 --
 
 CREATE TABLE `contiene` (
-  `id_contiene` int NOT NULL,
-  `id_pedido` int NOT NULL,
-  `id_producto` int NOT NULL,
-  `perfil` varchar(20) COLLATE utf8mb3_spanish_ci NOT NULL,
-  `cantidad` int NOT NULL,
-  `talla` varchar(150) COLLATE utf8mb3_spanish_ci NOT NULL,
-  `color` varchar(150) COLLATE utf8mb3_spanish_ci NOT NULL,
+  `id_contiene` int(11) NOT NULL,
+  `id_pedido` int(11) NOT NULL,
+  `id_producto` int(11) NOT NULL,
+  `perfil` varchar(20) NOT NULL,
+  `cantidad` int(11) NOT NULL,
+  `talla` varchar(150) NOT NULL,
+  `color` varchar(150) NOT NULL,
   `precio unitario` float NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `usuario`
---
-
-CREATE TABLE `usuario` (
-  `id` int NOT NULL,
-  `correo` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `nombre` varchar(150) NOT NULL,
-  `clave` varchar(200) NOT NULL,
-  `perfil` char(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -72,12 +58,12 @@ CREATE TABLE `usuario` (
 --
 
 CREATE TABLE `pedido` (
-  `id_pedido` int NOT NULL,
-  `id_usuario` int NOT NULL,
+  `id_pedido` int(11) NOT NULL,
+  `id_usuario` int(11) NOT NULL,
   `fecha` date NOT NULL,
   `total` float NOT NULL,
-  `estado de seguimiento` varchar(150) COLLATE utf8mb3_spanish_ci NOT NULL,
-  `dirección de envío` varchar(200) COLLATE utf8mb3_spanish_ci NOT NULL
+  `estado de seguimiento` varchar(150) NOT NULL,
+  `dirección de envío` varchar(200) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
 
 -- --------------------------------------------------------
@@ -87,10 +73,10 @@ CREATE TABLE `pedido` (
 --
 
 CREATE TABLE `pertenece` (
-  `id_pertenece` int NOT NULL,
-  `id_producto` int NOT NULL,
-  `id_coleccion` int NOT NULL,
-  `perfil` int NOT NULL
+  `id_pertenece` int(11) NOT NULL,
+  `id_producto` int(11) NOT NULL,
+  `id_coleccion` int(11) NOT NULL,
+  `perfil` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
 
 -- --------------------------------------------------------
@@ -100,14 +86,15 @@ CREATE TABLE `pertenece` (
 --
 
 CREATE TABLE `producto` (
-  `id_producto` int NOT NULL,
-  `id_coleccion` int NOT NULL,
-  `nombre` varchar(150) COLLATE utf8mb3_spanish_ci NOT NULL,
-  `categoría` int NOT NULL,
+  `id_producto` int(11) NOT NULL,
+  `id_coleccion` int(11) NOT NULL,
+  `nombre` varchar(150) NOT NULL,
+  `categoría` int(11) NOT NULL,
   `precio` float NOT NULL,
-  `tallas` int NOT NULL,
-  `colores` varchar(150) COLLATE utf8mb3_spanish_ci NOT NULL,
-  `stock` int NOT NULL
+  `tallas` int(11) NOT NULL,
+  `colores` varchar(150) NOT NULL,
+  `stock` int(11) NOT NULL,
+  `imagen` varchar(20) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
 
 -- --------------------------------------------------------
@@ -117,12 +104,26 @@ CREATE TABLE `producto` (
 --
 
 CREATE TABLE `realiza` (
-  `id_realiza` int NOT NULL,
-  `id_usuario` int NOT NULL,
-  `id_pedido` int NOT NULL,
-  `perfil` varchar(20) COLLATE utf8mb3_spanish_ci NOT NULL,
+  `id_realiza` int(11) NOT NULL,
+  `id_usuario` int(11) NOT NULL,
+  `id_pedido` int(11) NOT NULL,
+  `perfil` varchar(20) NOT NULL,
   `fecha de compra` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `usuario`
+--
+
+CREATE TABLE `usuario` (
+  `id` int(11) NOT NULL,
+  `correo` varchar(150) NOT NULL,
+  `nombre` varchar(150) NOT NULL,
+  `clave` varchar(200) NOT NULL,
+  `perfil` char(50) NOT NULL DEFAULT 'A'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Índices para tablas volcadas
@@ -141,13 +142,6 @@ ALTER TABLE `contiene`
   ADD PRIMARY KEY (`id_contiene`),
   ADD KEY `id_pedido` (`id_pedido`),
   ADD KEY `id_producto` (`id_producto`);
-
---
--- Indices de la tabla `onix`
---
-ALTER TABLE `usuario`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `correo` (`correo`);
 
 --
 -- Indices de la tabla `pedido`
@@ -180,6 +174,13 @@ ALTER TABLE `realiza`
   ADD KEY `id_pedido` (`id_pedido`);
 
 --
+-- Indices de la tabla `usuario`
+--
+ALTER TABLE `usuario`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `correo` (`correo`);
+
+--
 -- AUTO_INCREMENT de las tablas volcadas
 --
 
@@ -187,43 +188,43 @@ ALTER TABLE `realiza`
 -- AUTO_INCREMENT de la tabla `coleccion`
 --
 ALTER TABLE `coleccion`
-  MODIFY `id_coleccion` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_coleccion` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `contiene`
 --
 ALTER TABLE `contiene`
-  MODIFY `id_contiene` int NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `onix`
---
-ALTER TABLE `usuario`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_contiene` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `pedido`
 --
 ALTER TABLE `pedido`
-  MODIFY `id_pedido` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pedido` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `pertenece`
 --
 ALTER TABLE `pertenece`
-  MODIFY `id_pertenece` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pertenece` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `producto`
 --
 ALTER TABLE `producto`
-  MODIFY `id_producto` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_producto` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `realiza`
 --
 ALTER TABLE `realiza`
-  MODIFY `id_realiza` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_realiza` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `usuario`
+--
+ALTER TABLE `usuario`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Restricciones para tablas volcadas
@@ -239,10 +240,8 @@ ALTER TABLE `pertenece`
 -- Filtros para la tabla `producto`
 --
 ALTER TABLE `producto`
-ADD CONSTRAINT `producto_ibfk_1`
-FOREIGN KEY (`id_coleccion`)
-REFERENCES `coleccion` (`id_coleccion`)
-ON UPDATE CASCADE;
+  ADD CONSTRAINT `producto_ibfk_1` FOREIGN KEY (`id_coleccion`) REFERENCES `coleccion` (`id_coleccion`) ON UPDATE CASCADE;
+
 --
 -- Filtros para la tabla `realiza`
 --

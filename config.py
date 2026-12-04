@@ -13,7 +13,7 @@ class DevelopmentConfig(Config):
     MAIL_USE_TLS = True
     MAIL_USE_SSL = False
     MAIL_USERNAME = 'adan.torres3465@alumnos.udg.mx'
-    MAIL_PASSWORD = '4y8KMQTcxh7Q3j6J'
+    MAIL_PASSWORD = 'vzmxthdbbfogvipc'
     MAIL_DEFAULT_SENDER = ('onixApp','adan.torres3477@alumnos.udg.mx')
 
 

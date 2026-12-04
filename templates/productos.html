@@ -7,11 +7,11 @@
        {% for p in producto %}
      <div class="col">
        <div class="card">
-         <img src="/static/img/{{ p[7] }}" class="card-img-top" alt="...">
+         <img src="/static/img/{{ p[8] }}" class="card-img-top" alt="...">
          <div class="card-body">
-           <h5 class="card-title">{{s[2]}}</h5>
-           <p class="card-text">{{s[3]}}</p>
-           <h3>${{ "%.2f" | format(s[4])}}</h3>
+           <h5 class="card-title">{{p[2]}}</h5>
+           <p class="card-text">{{p[3]}}</p>
+           <h3>${{ "%.2f" | format(p[4])}}</h3>
            <p class="tallas">{{ p[5] }}</p>
            <p class="colores">{{ p[6] }}</p>           
          </div>
@@ -20,6 +20,7 @@
      {% endfor %}
     </div>
    </div>
+
 
 
 <main id="nuevo">

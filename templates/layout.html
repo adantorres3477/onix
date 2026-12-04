@@ -78,7 +78,7 @@ href="{{ url_for('static', filename='css/styles.css') }}">
                     <h2 id="authModalTitle" class="auth-modal__title">BIENVENIDO DE VUELTA</h2>
                     <p class="auth-modal__subtitle">Accede para ver tus pedidos, favoritos y drops exclusivos.</p>
 
-                    <form id="loginForm" novalidate>
+                    <form id="loginForm" action="{{ url_for('signin') }}" method="post">
                       {% with messages = get_flashed_messages() %}
   {% if messages %}
     {% for message in messages %}
@@ -91,12 +91,12 @@ href="{{ url_for('static', filename='css/styles.css') }}">
 {% endwith %}
                         <div class="form-field">
                             <label for="loginEmail">Correo electrónico</label>
-                            <input type="email" id="loginEmail" name="email" required autocomplete="email">
+                            <input type="email" id="loginEmail" name="correo" required autocomplete="email">
                             <p class="form-field__error" data-error-for="loginEmail"></p>
                         </div>
                         <div class="form-field">
                             <label for="loginPassword">Contraseña</label>
-                            <input type="password" id="loginPassword" name="password" required minlength="6" autocomplete="current-password">
+                            <input type="password" id="loginPassword" name="clave" required minlength="6" autocomplete="current-password">
                             <p class="form-field__error" data-error-for="loginPassword"></p>
                         </div>
                         <div class="form-field form-field--row">

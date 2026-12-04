@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Servidor: localhost
--- Tiempo de generación: 03-12-2026 a las 19:02:14
--- Versión del servidor: 8.0.46
--- Versión de PHP: 7.4.9
+-- Servidor: 127.0.0.1
+-- Tiempo de generación: 04-12-2026 a las 09:20:39
+-- Versión del servidor: 10.11.19-MariaDB
+-- Versión de PHP: 8.3.37
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,14 +28,15 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `producto` (
-  `id_producto` int NOT NULL,
-  `id_coleccion` int NOT NULL,
-  `nombre` varchar(150) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci NOT NULL,
-  `categoría` int NOT NULL,
+  `id_producto` int(11) NOT NULL,
+  `id_coleccion` int(11) NOT NULL,
+  `nombre` varchar(150) NOT NULL,
+  `categoría` int(11) NOT NULL,
   `precio` float NOT NULL,
-  `tallas` int NOT NULL,
-  `colores` varchar(150) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci NOT NULL,
-  `stock` int NOT NULL
+  `tallas` int(11) NOT NULL,
+  `colores` varchar(150) NOT NULL,
+  `stock` int(11) NOT NULL,
+  `imagen` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
 
 --
@@ -57,7 +58,7 @@ ALTER TABLE `producto`
 -- AUTO_INCREMENT de la tabla `producto`
 --
 ALTER TABLE `producto`
-  MODIFY `id_producto` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_producto` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Restricciones para tablas volcadas

@@ -64,16 +64,14 @@
           </a>
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="{{url_for('sUsuario')}}">usuarios</a></li>
-            <li><a class="dropdown-item" href="#">Another action</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Something else here</a></li>
+            <li><a class="dropdown-item" href="{{url_for('sProducto')}}">Productos</a></li>
           </ul>
         </li>
         </ul>
 
         <ul class="nav-auth">
             <li>
-                <a class="nav-auth__link" ="login" type="buton">{{current_user.nombre}}</a>
+                <a class="nav-auth__link" type="button">{{current_user.nombre}}</a>
             </li>
             <li>
                 <a type="button" class="nav-auth__btn" type="button" href="{{url_for('signout')}}">Cerrarsesion</a>
